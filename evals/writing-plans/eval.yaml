@@ -7,7 +7,7 @@ config:
   trials_per_task: 1           # Run each task once
   timeout_seconds: 300         # 5-minute timeout
   parallel: false              # Run tasks sequentially
-  executor: mock               # Use mock executor (no API calls)
+  executor: copilot-sdk        # Use the real Copilot SDK executor
   model: gpt-5.3-codex
 
 graders:
