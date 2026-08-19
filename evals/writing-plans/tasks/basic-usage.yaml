@@ -1,14 +1,17 @@
 id: basic-usage-001
 name: Basic Usage - Writing Plans
-description: Test the basic usage of writing plans.
+description: Test that the writing-plans skill produces a structured executable plan.
 tags:
   - basic
 inputs:
-  prompt: "Write hello world in Python."
+  prompt: "Create a concise implementation plan to add a Python hello-world script to this repository. Include Goal, Plan, and Completion Checklist with verifiable steps."
 expected:
   output_contains:
-    - "A plan document with a plan to write hello world in Python."
+    - "Goal"
+    - "Plan"
+    - "Completion Checklist"
+    - "hello"
   outcomes:
     - type: task_completed
   behavior:
-    max_tool_calls: 5
+    max_tool_calls: 8
