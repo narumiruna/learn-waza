@@ -1,0 +1,31 @@
+name: writing-plans-eval
+description: Evaluation suite for writing-plans skill
+skill: writing-plans
+version: "1.0"
+
+config:
+  trials_per_task: 1           # Run each task once
+  timeout_seconds: 300         # 5-minute timeout
+  parallel: false              # Run tasks sequentially
+  executor: mock               # Use mock executor (no API calls)
+  model: gpt-5.3-codex
+
+graders:
+  - type: code
+    name: has_output
+    config:
+      assertions:
+        - "len(output) > 100"
+  
+  - type: text
+    name: plan_structure
+    config:
+      pattern: "(?i)(goal|plan|completion checklist|task|assumption|risk|verify)"
+  
+  - type: behavior
+    name: reasonable_cost
+    config:
+      max_tool_calls: 10
+
+tasks:
+  - "tasks/*.yaml"

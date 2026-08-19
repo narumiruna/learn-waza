@@ -1,0 +1,14 @@
+id: basic-usage-001
+name: Basic Usage - Writing Plans
+description: Test the basic usage of writing plans.
+tags:
+  - basic
+inputs:
+  prompt: "Write hello world in Python."
+expected:
+  output_contains:
+    - "A plan document with a plan to write hello world in Python."
+  outcomes:
+    - type: task_completed
+  behavior:
+    max_tool_calls: 5
